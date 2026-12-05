@@ -97,6 +97,7 @@
             border-radius: 16px;
             background: #131f33;
         }
+        .resource-card { display: flex; flex-direction: column; }
         a.card:hover { border-color: #89b4ff; background: #182841; }
         .logo {
             display: grid;
@@ -104,12 +105,24 @@
             height: 70px;
             padding: 8px 12px;
             border-radius: 8px;
-            background: #f5f8ff;
             margin-bottom: 12px;
         }
+        .logo-college { background: rgb(245 248 255 / 78%); }
         .logo img { display: block; max-width: 100%; width: auto; height: auto; max-height: 54px; object-fit: contain; }
         .card h3 { margin: 0 0 5px; font-size: 1rem; }
         .card p { margin: 0; color: #afbed5; font-size: .9rem; }
+        .source {
+            align-self: flex-start;
+            margin-top: auto;
+            padding: 2px 9px;
+            border: 1px solid;
+            border-radius: 999px;
+            font-size: .8rem;
+            font-weight: 650;
+        }
+        .resource-card p { margin-bottom: 14px; }
+        .source-github { color: #c6d4eb; background: #253247; border-color: #4b607f; }
+        .source-gitee { color: #ffbbc3; background: #43232d; border-color: #85505d; }
         .pending { border-style: dashed; background: #111c30; }
         footer { padding-block: 20px; border-top: 1px solid #2c3b54; color: #afbed5; font-size: .9rem; }
 
@@ -159,17 +172,19 @@
         <section id="platforms" aria-labelledby="platforms-title">
             <h2 id="platforms-title">平台与资料 <span class="heading-en" lang="en">Platforms &amp; Resources</span></h2>
             <div class="grid">
-                <a class="card" href="https://zwtlight.github.io/Lighthouse/">
+                <a class="card resource-card" href="https://zwtlight.github.io/Lighthouse/">
                     <span class="logo"><img src="Picture/Lighthouse.png" width="1787" height="396" alt=""></span>
                     <h3 lang="en">Lighthouse</h3>
                     <p>访问 Lighthouse 平台</p>
+                    <span class="source source-github" lang="en">GitHub Pages</span>
                 </a>
-                <a class="card" href="https://gitee.com/ZwtLight/cquryzl">
-                    <span class="logo"><img src="Picture/College_Logo.jpg" width="1280" height="172" alt=""></span>
+                <a class="card resource-card" href="https://gitee.com/ZwtLight/cquryzl">
+                    <span class="logo logo-college"><img src="Picture/College_Logo.jpg" width="1280" height="172" alt=""></span>
                     <h3>重庆大学大数据与软件学院核心资料库
                         <span class="heading-en" lang="en">Core Resource Library · School of Big Data and Software Engineering, Chongqing University</span>
                     </h3>
-                    <p>在 Gitee 浏览学院资料</p>
+                    <p>浏览学院资料</p>
+                    <span class="source source-gitee" lang="en">Gitee</span>
                 </a>
             </div>
         </section>
