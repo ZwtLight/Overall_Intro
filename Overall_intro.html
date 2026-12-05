@@ -1,10 +1,166 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <title>Title</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="ZwtLight 的个人项目、开源主页与资料汇总入口。">
+    <title>ZwtLight · 个人主页</title>
+    <style>
+        :root {
+            color-scheme: light;
+            font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+            color: #132649;
+            background: #f5f8ff;
+            line-height: 1.6;
+        }
+
+        * { box-sizing: border-box; }
+        body { margin: 0; }
+        a { color: inherit; text-decoration: none; }
+        a:focus-visible { outline: 3px solid #2957cf; outline-offset: 4px; }
+
+        .wrap { width: min(1080px, calc(100% - 48px)); margin-inline: auto; }
+        .top { background: #fff; border-bottom: 1px solid #e0e8f7; }
+        .top .wrap {
+            min-height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px 24px;
+            padding-block: 12px;
+        }
+        .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 750; }
+        .mark {
+            display: grid;
+            place-items: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            color: #fff;
+            background: #234db9;
+            font-size: .8rem;
+        }
+        nav { display: flex; gap: 22px; color: #425679; font-size: .9rem; }
+        nav a:hover { color: #234db9; text-decoration: underline; }
+
+        main { padding-block: 36px 64px; }
+        .hero {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            padding: clamp(30px, 7vw, 74px);
+            border-radius: 26px;
+            color: #fff;
+            background: linear-gradient(115deg, #10265c 8%, #214dc0 78%, #3666df);
+        }
+        .hero::after {
+            position: absolute;
+            z-index: -1;
+            inset: 0;
+            content: "";
+            background: repeating-radial-gradient(circle at 86% 55%, transparent 0 31px, #aac5ff35 32px 33px, transparent 34px 55px);
+            mask-image: linear-gradient(90deg, transparent 38%, black);
+        }
+        .eyebrow { margin: 0; color: #dce8ff; font-weight: 600; }
+        h1 { margin: 4px 0 8px; font-size: clamp(2.7rem, 8vw, 5rem); line-height: 1.12; letter-spacing: -.05em; }
+        .intro { margin: 0 0 25px; color: #e7efff; }
+        .primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 10px 17px;
+            border-radius: 10px;
+            color: #182e62;
+            background: #fff;
+            font-weight: 700;
+        }
+        .primary:hover { background: #e6efff; }
+        .hero a:focus-visible { outline-color: #fff; }
+        .github-icon { width: 20px; height: 20px; fill: currentColor; }
+
+        section { margin-top: 38px; scroll-margin-top: 20px; }
+        h2 { margin: 0 0 13px; font-size: 1.4rem; }
+        .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+        .card {
+            display: block;
+            min-width: 0;
+            padding: 20px;
+            border: 1px solid #dce5f6;
+            border-radius: 16px;
+            background: #fff;
+        }
+        a.card:hover { border-color: #5678d2; box-shadow: 0 5px 18px #173e9812; }
+        .logo {
+            display: grid;
+            place-items: center start;
+            height: 58px;
+            margin-bottom: 12px;
+        }
+        .logo img { display: block; max-width: 100%; max-height: 58px; object-fit: contain; }
+        .gitee { font-weight: 800; font-size: 1.4rem; color: #234db9; }
+        .card h3 { margin: 0 0 5px; font-size: 1rem; }
+        .card p { margin: 0; color: #465d82; font-size: .9rem; }
+        .pending { border-style: dashed; background: #edf3ff; }
+        footer { padding-block: 20px; border-top: 1px solid #dce5f6; color: #465d82; font-size: .9rem; }
+
+        @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+        @media (max-width: 420px) { .wrap { width: calc(100% - 32px); } }
+    </style>
 </head>
 <body>
+    <header class="top" id="top">
+        <div class="wrap">
+            <a class="brand" href="#top"><span class="mark" aria-hidden="true">ZL</span>ZwtLight</a>
+            <nav aria-label="页面导航">
+                <a href="#projects">个人项目</a>
+                <a href="#platforms">平台与资料</a>
+            </nav>
+        </div>
+    </header>
 
+    <main class="wrap">
+        <div class="hero">
+            <p class="eyebrow">个人主页</p>
+            <h1>ZwtLight</h1>
+            <p class="intro">个人项目、开源平台与学习资料的汇总入口。</p>
+            <a class="primary" href="https://github.com/ZwtLight">
+                <svg class="github-icon" viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.49c-2.23.48-2.7-.95-2.7-.95-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.22.83 1.22.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.58.82-2.14-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.7 7.7 0 0 1 8 3.87c.68 0 1.36.09 2 .27 1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.14 0 3.07-1.87 3.75-3.66 3.95.29.25.55.74.55 1.49v2.19c0 .21.14.46.55.38A8 8 0 0 0 8 0Z"/>
+                </svg>
+                访问 GitHub
+            </a>
+        </div>
+
+        <section id="projects" aria-labelledby="projects-title">
+            <h2 id="projects-title">个人项目</h2>
+            <div class="card pending">
+                <p>项目将在此陆续更新。</p>
+            </div>
+        </section>
+
+        <section id="platforms" aria-labelledby="platforms-title">
+            <h2 id="platforms-title">平台与资料</h2>
+            <div class="grid">
+                <a class="card" href="https://zwtlight.github.io/Lighthouse/">
+                    <span class="logo"><img src="Lighthouse.png" alt=""></span>
+                    <h3>Lighthouse</h3>
+                    <p>访问 Lighthouse 平台</p>
+                </a>
+                <a class="card" href="https://gitee.com/ZwtLight">
+                    <span class="logo gitee" aria-hidden="true">Gitee</span>
+                    <h3>Gitee 个人主页</h3>
+                    <p>查看 ZwtLight 的公开仓库</p>
+                </a>
+                <a class="card" href="https://gitee.com/ZwtLight/cquryzl">
+                    <span class="logo"><img src="College_Logo.jpg" alt=""></span>
+                    <h3>重庆大学大数据与软件学院核心资料库</h3>
+                    <p>在 Gitee 浏览学院资料</p>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer><div class="wrap">ZwtLight</div></footer>
 </body>
 </html>
